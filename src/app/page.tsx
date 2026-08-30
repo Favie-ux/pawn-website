@@ -124,10 +124,10 @@ export default function Home() {
           >
             <div className={styles.caBox}>
               <span className={styles.caLabel}>CA:</span> Launching soon
+              <button onClick={copyToClipboard} className={styles.copyBtn} aria-label="Copy Contract Address">
+                {copied ? <Check size={18} /> : <Copy size={18} />}
+              </button>
             </div>
-            <button onClick={copyToClipboard} className={styles.copyBtn} aria-label="Copy Contract Address">
-              {copied ? <Check size={20} /> : <Copy size={20} />}
-            </button>
           </motion.div>
 
           <motion.div 
