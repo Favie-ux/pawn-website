@@ -5,12 +5,13 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { FaTelegramPlane } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
-import { Rocket, Shield, Users, ChevronDown } from 'lucide-react';
+import { Rocket, Shield, Users, ChevronDown, Copy, Check } from 'lucide-react';
 import styles from './page.module.css';
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     // Simulate loading time (e.g. assets, data, or just for hype)
@@ -19,6 +20,12 @@ export default function Home() {
     }, 2500);
     return () => clearTimeout(timer);
   }, []);
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText("Launching soon");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -47,9 +54,19 @@ export default function Home() {
         )}
       </AnimatePresence>
 
+      <nav className={styles.nav}>
+        <div className={styles.navLogo}>PAWGCoin</div>
+        <div className={styles.navLinks}>
+          <a href="#about" className={styles.navLink}>About</a>
+          <a href="#how-to-buy" className={styles.navLink}>How to Buy</a>
+          <a href="#tokenomics" className={styles.navLink}>Tokenomics</a>
+          <a href="#roadmap" className={styles.navLink}>Roadmap</a>
+        </div>
+      </nav>
+
       <main className={styles.main}>
       {/* Hero Section */}
-      <section className={styles.hero}>
+      <section className={styles.hero} id="home">
         <div className={styles.glow} />
         <motion.div 
           className={styles.content}
@@ -70,12 +87,17 @@ export default function Home() {
           </p>
           
           <motion.div 
-            className={styles.caBox}
+            className={styles.caBoxWrapper}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
           >
-            <span className={styles.caLabel}>CA:</span> Launching soon
+            <div className={styles.caBox}>
+              <span className={styles.caLabel}>CA:</span> Launching soon
+            </div>
+            <button onClick={copyToClipboard} className={styles.copyBtn} aria-label="Copy Contract Address">
+              {copied ? <Check size={20} /> : <Copy size={20} />}
+            </button>
           </motion.div>
 
           <motion.div 
@@ -152,7 +174,7 @@ export default function Home() {
       </div>
 
       {/* About Section */}
-      <section className={styles.section}>
+      <section className={styles.section} id="about">
         <motion.h2 
           className={styles.sectionTitle}
           initial={{ opacity: 0 }}
@@ -199,7 +221,7 @@ export default function Home() {
       </section>
 
       {/* Tokenomics Section */}
-      <section className={styles.section}>
+      <section className={styles.section} id="tokenomics">
         <motion.h2 
           className={styles.sectionTitle}
           initial={{ opacity: 0 }}
@@ -234,7 +256,7 @@ export default function Home() {
       </section>
 
       {/* Roadmap Section */}
-      <section className={styles.section}>
+      <section className={styles.section} id="roadmap">
         <motion.h2 
           className={styles.sectionTitle}
           initial={{ opacity: 0 }}
@@ -289,7 +311,7 @@ export default function Home() {
       </section>
 
       {/* How to Buy Section */}
-      <section className={styles.section}>
+      <section className={styles.section} id="how-to-buy">
         <motion.h2 
           className={styles.sectionTitle}
           initial={{ opacity: 0 }}
@@ -322,7 +344,7 @@ export default function Home() {
       </section>
 
       {/* Gallery / Memes Section */}
-      <section className={styles.section}>
+      <section className={styles.section} id="gallery">
         <motion.h2 
           className={styles.sectionTitle}
           initial={{ opacity: 0 }}
@@ -344,6 +366,7 @@ export default function Home() {
                 src={`/meme${item}.png`} 
                 alt={`PAWG Meme ${item}`} 
                 fill 
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className={styles.galleryImage}
               />
             </motion.div>
@@ -352,7 +375,7 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section className={styles.section}>
+      <section className={styles.section} id="faq">
         <motion.h2 
           className={styles.sectionTitle}
           initial={{ opacity: 0 }}
