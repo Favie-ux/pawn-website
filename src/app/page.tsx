@@ -5,13 +5,14 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { FaTelegramPlane } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
-import { Rocket, Shield, Users, ChevronDown, Copy, Check } from 'lucide-react';
+import { Rocket, Shield, Users, ChevronDown, Copy, Check, Menu, X } from 'lucide-react';
 import styles from './page.module.css';
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     // Simulate loading time (e.g. assets, data, or just for hype)
@@ -56,12 +57,41 @@ export default function Home() {
 
       <nav className={styles.nav}>
         <div className={styles.navLogo}>PAWGCoin</div>
+        
+        {/* Desktop Links */}
         <div className={styles.navLinks}>
           <a href="#about" className={styles.navLink}>About</a>
           <a href="#how-to-buy" className={styles.navLink}>How to Buy</a>
           <a href="#tokenomics" className={styles.navLink}>Tokenomics</a>
           <a href="#roadmap" className={styles.navLink}>Roadmap</a>
         </div>
+
+        {/* Mobile Hamburger Button */}
+        <button 
+          className={styles.menuBtn} 
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle Menu"
+        >
+          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
+
+        {/* Mobile Dropdown Menu */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div 
+              className={styles.mobileMenu}
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.2 }}
+            >
+              <a href="#about" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>About</a>
+              <a href="#how-to-buy" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>How to Buy</a>
+              <a href="#tokenomics" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>Tokenomics</a>
+              <a href="#roadmap" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>Roadmap</a>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       <main className={styles.main}>
