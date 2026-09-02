@@ -23,7 +23,7 @@ export default function Home() {
   }, []);
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText("Launching soon");
+    navigator.clipboard.writeText("8ibhL5GsMSswnD8NSYQcPqKPj3UHkCYTafoDyyJVpump");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -123,7 +123,7 @@ export default function Home() {
             transition={{ delay: 0.6 }}
           >
             <div className={styles.caBox}>
-              <span className={styles.caLabel}>CA:</span> Launching soon
+              <span className={styles.caLabel}>CA:</span> <span className={styles.caText} style={{ wordBreak: 'break-all', fontSize: '0.85em' }}>8ibhL5GsMSswnD8NSYQcPqKPj3UHkCYTafoDyyJVpump</span>
               <button onClick={copyToClipboard} className={styles.copyBtn} aria-label="Copy Contract Address">
                 {copied ? <Check size={18} /> : <Copy size={18} />}
               </button>
