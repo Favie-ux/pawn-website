@@ -61,6 +61,7 @@ export default function Home() {
         {/* Desktop Links */}
         <div className={styles.navLinks}>
           <a href="#about" className={styles.navLink}>About</a>
+          <a href="#live-chart" className={styles.navLink}>Live Chart</a>
           <a href="#how-to-buy" className={styles.navLink}>How to Buy</a>
           <a href="#tokenomics" className={styles.navLink}>Tokenomics</a>
           <a href="#roadmap" className={styles.navLink}>Roadmap</a>
@@ -86,6 +87,7 @@ export default function Home() {
               transition={{ duration: 0.2 }}
             >
               <a href="#about" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>About</a>
+              <a href="#live-chart" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>Live Chart</a>
               <a href="#how-to-buy" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>How to Buy</a>
               <a href="#tokenomics" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>Tokenomics</a>
               <a href="#roadmap" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>Roadmap</a>
@@ -113,7 +115,7 @@ export default function Home() {
             PAWGCoin
           </motion.h1>
           <p className={styles.subtitle}>
-            The thickest memecoin on the blockchain. Launching soon. Get ready to ride to the moon with the most robust community.
+            The thickest memecoin on the blockchain. Get ready to ride to the moon with the most robust community.
           </p>
           
           <motion.div 
@@ -130,29 +132,6 @@ export default function Home() {
             </div>
           </motion.div>
 
-          <motion.div 
-            className={styles.countdownContainer}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.7 }}
-          >
-            <div className={styles.countdownBox}>
-              <span className={styles.countdownValue}>00</span>
-              <span className={styles.countdownLabel}>Days</span>
-            </div>
-            <div className={styles.countdownBox}>
-              <span className={styles.countdownValue}>00</span>
-              <span className={styles.countdownLabel}>Hours</span>
-            </div>
-            <div className={styles.countdownBox}>
-              <span className={styles.countdownValue}>00</span>
-              <span className={styles.countdownLabel}>Mins</span>
-            </div>
-            <div className={styles.countdownBox}>
-              <span className={styles.countdownValue}>00</span>
-              <span className={styles.countdownLabel}>Secs</span>
-            </div>
-          </motion.div>
 
           <motion.div 
             className={styles.buttons}
@@ -248,6 +227,32 @@ export default function Home() {
             <p>Liquidity locked, contract audited. We ensure the ultimate safety for your bags.</p>
           </motion.div>
         </div>
+      </section>
+
+      {/* Live Chart Section */}
+      <section className={styles.section} id="live-chart">
+        <motion.h2 
+          className={styles.sectionTitle}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          Live <span>Chart</span>
+        </motion.h2>
+        <motion.div 
+          className={styles.chartContainer}
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+        >
+          <iframe 
+            width="100%" 
+            height="600" 
+            src="https://dexscreener.com/solana/8ibhL5GsMSswnD8NSYQcPqKPj3UHkCYTafoDyyJVpump?embed=1&theme=dark" 
+            frameBorder="0"
+            title="Dexscreener PAWGCoin Chart"
+          ></iframe>
+        </motion.div>
       </section>
 
       {/* Tokenomics Section */}

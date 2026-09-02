@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PAWGCoin - Launching Soon",
+  title: "PAWGCoin",
   description: "The thickest, most robust memecoin on the block. Join the PAWGCoin community today.",
   openGraph: {
-    title: "PAWGCoin - Launching Soon",
+    title: "PAWGCoin",
     description: "The thickest, most robust memecoin on the block. Join the PAWGCoin community today.",
     url: "https://pawgcoin.com",
     siteName: "PAWGCoin",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PAWGCoin - Launching Soon",
+    title: "PAWGCoin",
     description: "The thickest, most robust memecoin on the block. Join the PAWGCoin community today.",
     images: ["/opengraph-image.png"],
   },
